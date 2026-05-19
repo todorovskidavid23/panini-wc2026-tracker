@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="mk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,7 +149,7 @@ button{touch-action:manipulation}
 <body>
 
 <div class="app-shell">
-<h2 class="sr-only">Panini FIFA Светско Првенство 2026 — Трекер со 992 сликички</h2>
+<h2 class="sr-only">Panini FIFA World Cup 2026 — Tracker with 992 stickers</h2>
 
 <div class="hero">
   <div class="hero-bg-circles">
@@ -166,7 +166,7 @@ button{touch-action:manipulation}
         </div>
         <div>
           <div class="hero-title">Panini Tracker <span>World Cup 2026</span></div>
-          <div class="hero-subtitle">Побрзо следење на собрани и несобрани сликички, со пребарување, филтри и јасен преглед по групи и репрезентации.</div>
+          <div class="hero-subtitle">Track collected and missing stickers faster, with search, filters, and a clear overview by groups and national teams.</div>
           <div class="hero-actions">
             <span class="hero-pill">🏆 Trophy Edition</span>
             <span class="hero-pill">⚽ 992 stickers</span>
@@ -190,20 +190,20 @@ button{touch-action:manipulation}
 <div class="stats-bar">
   <div class="stat-cell">
     <div class="stat-num green" id="s-have">0</div>
-    <div class="stat-lbl">Собрани</div>
+    <div class="stat-lbl">Collected</div>
   </div>
   <div class="stat-cell">
     <div class="stat-num red" id="s-miss">992</div>
-    <div class="stat-lbl">Немам</div>
+    <div class="stat-lbl">Missing</div>
   </div>
   <div class="stat-cell">
     <div class="stat-num blue" id="s-pct">0%</div>
-    <div class="stat-lbl">Комплет</div>
+    <div class="stat-lbl">Complete</div>
   </div>
   <div class="stat-cell">
     <div class="stat-num" id="s-total" style="color:#6b7280">992</div>
-    <div class="stat-lbl">Вкупно</div>
-    <div class="stat-note">980 основни + 12 специјални</div>
+    <div class="stat-lbl">Total</div>
+    <div class="stat-note">980 + 12 special</div>
   </div>
 </div>
 <div class="main-progress"><div class="main-progress-fill" id="main-prog" style="width:0%"></div></div>
@@ -211,14 +211,14 @@ button{touch-action:manipulation}
 <div class="controls-bar">
   <div class="search-wrap">
     <i class="ti ti-search" aria-hidden="true"></i>
-    <input type="text" id="search" placeholder="Пребарај играч или код: Messi, ARG17, USA..." oninput="renderAll()" autocomplete="off">
+    <input type="text" id="search" placeholder="Search player or code: Messi, ARG17, USA..." oninput="renderAll()" autocomplete="off">
   </div>
-  <div class="filter-pills" aria-label="Филтри">
-    <button class="fpill active" data-f="all" onclick="setFilter(this)">Сите</button>
-    <button class="fpill" data-f="missing" onclick="setFilter(this)">Немам</button>
-    <button class="fpill" data-f="have" onclick="setFilter(this)">Имам</button>
+  <div class="filter-pills" aria-label="Filters">
+    <button class="fpill active" data-f="all" onclick="setFilter(this)">All</button>
+    <button class="fpill" data-f="missing" onclick="setFilter(this)">Missing</button>
+    <button class="fpill" data-f="have" onclick="setFilter(this)">Have</button>
   </div>
-  <button class="btn-reset" onclick="resetAll()"><i class="ti ti-refresh" aria-hidden="true"></i> Ресет</button>
+  <button class="btn-reset" onclick="resetAll()"><i class="ti ti-refresh" aria-hidden="true"></i> Reset</button>
 </div>
 
 <div class="content" id="content"></div>
@@ -327,7 +327,7 @@ function setFilter(btn){
   btn.classList.add('active');
   renderAll();
 }
-function resetAll(){if(!confirm('Ресетирај ги сите сликички?'))return;checked={};save();renderAll();updateStats()}
+function resetAll(){if(!confirm('Reset all stickers?'))return;checked={};save();renderAll();updateStats()}
 
 function makeRow(s,color){
   const[code,name,foil]=s;
@@ -367,19 +367,19 @@ function renderAll(){
   container.innerHTML='';
 
   const sections=[
-    {id:'special',label:'Вовед & Специјални',color:'#64748b',keys:['FWC_intro','FWC_hist','CC']},
-    {id:'A',label:'Група A',color:GROUP_COLORS.A,keys:['MEX','RSA','KOR','CZE']},
-    {id:'B',label:'Група B',color:GROUP_COLORS.B,keys:['CAN','BIH','QAT','SUI']},
-    {id:'C',label:'Група C',color:GROUP_COLORS.C,keys:['BRA','MAR','HAI','SCO']},
-    {id:'D',label:'Група D',color:GROUP_COLORS.D,keys:['USA','PAR','AUS','TUR']},
-    {id:'E',label:'Група E',color:GROUP_COLORS.E,keys:['GER','CUW','CIV','ECU']},
-    {id:'F',label:'Група F',color:GROUP_COLORS.F,keys:['NED','JPN','SWE','TUN']},
-    {id:'G',label:'Група G',color:GROUP_COLORS.G,keys:['BEL','EGY','IRN','NZL']},
-    {id:'H',label:'Група H',color:GROUP_COLORS.H,keys:['ESP','CPV','KSA','URU']},
-    {id:'I',label:'Група I',color:GROUP_COLORS.I,keys:['FRA','SEN','IRQ','NOR']},
-    {id:'J',label:'Група J',color:GROUP_COLORS.J,keys:['ARG','ALG','AUT','JOR']},
-    {id:'K',label:'Група K',color:GROUP_COLORS.K,keys:['POR','COD','UZB','COL']},
-    {id:'L',label:'Група L',color:GROUP_COLORS.L,keys:['ENG','CRO','GHA','PAN']}
+    {id:'special',label:'Intro & Specials',color:'#64748b',keys:['FWC_intro','FWC_hist','CC']},
+    {id:'A',label:'Group A',color:GROUP_COLORS.A,keys:['MEX','RSA','KOR','CZE']},
+    {id:'B',label:'Group B',color:GROUP_COLORS.B,keys:['CAN','BIH','QAT','SUI']},
+    {id:'C',label:'Group C',color:GROUP_COLORS.C,keys:['BRA','MAR','HAI','SCO']},
+    {id:'D',label:'Group D',color:GROUP_COLORS.D,keys:['USA','PAR','AUS','TUR']},
+    {id:'E',label:'Group E',color:GROUP_COLORS.E,keys:['GER','CUW','CIV','ECU']},
+    {id:'F',label:'Group F',color:GROUP_COLORS.F,keys:['NED','JPN','SWE','TUN']},
+    {id:'G',label:'Group G',color:GROUP_COLORS.G,keys:['BEL','EGY','IRN','NZL']},
+    {id:'H',label:'Group H',color:GROUP_COLORS.H,keys:['ESP','CPV','KSA','URU']},
+    {id:'I',label:'Group I',color:GROUP_COLORS.I,keys:['FRA','SEN','IRQ','NOR']},
+    {id:'J',label:'Group J',color:GROUP_COLORS.J,keys:['ARG','ALG','AUT','JOR']},
+    {id:'K',label:'Group K',color:GROUP_COLORS.K,keys:['POR','COD','UZB','COL']},
+    {id:'L',label:'Group L',color:GROUP_COLORS.L,keys:['ENG','CRO','GHA','PAN']}
   ];
 
   for(const sec of sections){
@@ -406,7 +406,7 @@ function renderAll(){
       <div class="group-badge" style="background:${sec.color}">${sec.id==='special'?'★':sec.id}</div>
       <div class="group-label">
         <div class="group-name-text">${sec.label}</div>
-        <div class="group-sub">${haveG} / ${allInSec.length} сликички</div>
+        <div class="group-sub">${haveG} / ${allInSec.length} stickers</div>
       </div>
       <div class="group-right">
         <span class="group-pct-pill" style="color:${sec.color};font-weight:500">${pctG}%</span>
@@ -424,9 +424,9 @@ function renderAll(){
       const isSpecial=sec.id==='special';
       if(isSpecial){
         const subSections=[
-          {key:'FWC_intro',label:'Intro & Домаќини'},
-          {key:'FWC_hist',label:'СП Историја'},
-          {key:'CC',label:'Coca-Cola ексклузивни'}
+          {key:'FWC_intro',label:'Intro & Hosts'},
+          {key:'FWC_hist',label:'World Cup History'},
+          {key:'CC',label:'Coca-Cola Exclusives'}
         ];
         const sGrid=document.createElement('div');sGrid.className='special-sticker-grid';
         for(const sub of subSections){
@@ -490,7 +490,7 @@ function renderAll(){
 
   if(!container.hasChildNodes()){
     const nd=document.createElement('div');nd.className='no-res';
-    nd.innerHTML='<i class="ti ti-search-off" style="font-size:32px;display:block;margin-bottom:8px;opacity:.4" aria-hidden="true"></i>Нема резултати за пребарувањето.';
+    nd.innerHTML='<i class="ti ti-search-off" style="font-size:32px;display:block;margin-bottom:8px;opacity:.4" aria-hidden="true"></i>No results found for your search.';
     container.appendChild(nd);
   }
   updateStats();
